@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ToucanCode</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&family=Orbitron:wght@700;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+<!-- SPLASH SCREEN -->
+<div id="splash">
+  <div class="splash-logo">
+    <svg viewBox="0 0 120 120" class="toucan-svg" xmlns="http://www.w3.org/2000/svg">
+      <!-- Body -->
+      <ellipse cx="60" cy="72" rx="28" ry="32" fill="#1a0a2e"/>
+      <!-- White chest -->
+      <ellipse cx="60" cy="80" rx="18" ry="22" fill="#f0e6ff"/>
+      <!-- Head -->
+      <circle cx="60" cy="44" r="22" fill="#1a0a2e"/>
+      <!-- Eye -->
+      <circle cx="66" cy="40" r="5" fill="#fff"/>
+      <circle cx="67" cy="40" r="3" fill="#7c3aed"/>
+      <circle cx="68" cy="39" r="1" fill="#fff"/>
+      <!-- Beak - big colorful toucan beak -->
+      <path d="M72 46 Q105 42 108 52 Q108 62 72 58 Z" fill="#f59e0b"/>
+      <path d="M72 46 Q105 42 108 52 L108 54 Q105 44 72 48 Z" fill="#d97706"/>
+      <path d="M72 46 L72 58 Q68 52 72 46Z" fill="#1a0a2e"/>
+      <!-- Beak stripe -->
+      <path d="M80 47 Q102 44 107 52" stroke="#ef4444" stroke-width="2" fill="none"/>
+      <!-- Wing -->
+      <ellipse cx="44" cy="72" rx="12" ry="20" fill="#2d1b4e" transform="rotate(-10 44 72)"/>
+      <!-- Tail -->
+      <ellipse cx="60" cy="102" rx="10" ry="8" fill="#7c3aed"/>
+      <!-- Feet -->
+      <line x1="52" y1="100" x2="46" y2="112" stroke="#f59e0b" stroke-width="3" stroke-linecap="round"/>
+      <line x1="46" y1="112" x2="42" y2="116" stroke="#f59e0b" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="46" y1="112" x2="46" y2="117" stroke="#f59e0b" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="46" y1="112" x2="50" y2="116" stroke="#f59e0b" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="68" y1="100" x2="74" y2="112" stroke="#f59e0b" stroke-width="3" stroke-linecap="round"/>
+      <line x1="74" y1="112" x2="70" y2="116" stroke="#f59e0b" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="74" y1="112" x2="74" y2="117" stroke="#f59e0b" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="74" y1="112" x2="78" y2="116" stroke="#f59e0b" stroke-width="2.5" stroke-linecap="round"/>
+    </svg>
+    <h1 class="splash-title">ToucanCode</h1>
+    <p class="splash-sub">O editor que faz seu código voar</p>
+    <div class="splash-bar"><div class="splash-fill"></div></div>
+  </div>
+</div>
+
+<!-- MAIN APP -->
+<div id="app" class="hidden">
+
+  <!-- TITLEBAR -->
+  <div class="titlebar">
+    <div class="titlebar-left">
+      <svg viewBox="0 0 40 40" class="logo-sm" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="20" cy="16" r="9" fill="#1a0a2e"/>
+        <ellipse cx="20" cy="28" rx="11" ry="12" fill="#1a0a2e"/>
+        <ellipse cx="20" cy="32" rx="7" ry="9" fill="#f0e6ff"/>
+        <circle cx="23" cy="14" r="3" fill="#fff"/>
+        <circle cx="23.5" cy="14" r="1.8" fill="#7c3aed"/>
+        <path d="M26 17 Q40 15 41 20 Q41 25 26 23 Z" fill="#f59e0b"/>
+        <path d="M26 17 L26 23 Q24 20 26 17Z" fill="#1a0a2e"/>
+        <path d="M30 17.5 Q38 16 40 20" stroke="#ef4444" stroke-width="1" fill="none"/>
+        <ellipse cx="30" cy="40" rx="5" ry="3" fill="#7c3aed"/>
+      </svg>
+      <span class="app-name">ToucanCode</span>
+    </div>
+    <div class="titlebar-tabs" id="fileTabs"></div>
+    <div class="titlebar-right">
+      <button class="tb-btn" id="btnRun" title="Executar (F5)">▶ Executar</button>
+      <button class="tb-btn live-btn" id="btnLive" title="Live Preview">⚡ Live</button>
+      <button class="tb-btn" id="btnSettings" title="Configurações">⚙</button>
+    </div>
+  </div>
+
+  <!-- BODY -->
+  <div class="app-body">
+
+    <!-- SIDEBAR -->
+    <div class="sidebar" id="sidebar">
+      <div class="sidebar-icons">
+        <button class="si-btn active" data-panel="files" title="Arquivos">📁</button>
+        <button class="si-btn" data-panel="extensions" title="Extensões">🧩</button>
+        <button class="si-btn" data-panel="learn" title="Aprender">🎓</button>
+        <button class="si-btn" data-panel="terminal-panel" title="Terminal">💻</button>
+        <button class="si-btn" data-panel="search-panel" title="Buscar">🔍</button>
+        <button class="si-btn mobile-only" id="btnToggleSide" title="Fechar">✕</button>
+      </div>
+
+      <!-- FILES PANEL -->
+      <div class="sidebar-panel active" id="panel-files">
+        <div class="panel-header">
+          <span>EXPLORADOR</span>
+          <div>
+            <button class="icon-btn" id="btnNewFile" title="Novo Arquivo">+</button>
+            <button class="icon-btn" id="btnNewFolder" title="Nova Pasta">📂</button>
+            <button class="icon-btn" id="btnSave" title="Salvar">💾</button>
+          </div>
+        </div>
+        <div id="fileTree"></div>
+      </div>
+
+      <!-- EXTENSIONS PANEL -->
+      <div class="sidebar-panel" id="panel-extensions">
+        <div class="panel-header"><span>EXTENSÕES</span></div>
+        <div class="ext-list" id="extList"></div>
+      </div>
+
+      <!-- LEARN PANEL -->
+      <div class="sidebar-panel" id="panel-learn">
+        <div class="panel-header"><span>APRENDER</span></div>
+        <div class="learn-list" id="learnList"></div>
+      </div>
+
+      <!-- SEARCH PANEL -->
+      <div class="sidebar-panel" id="panel-search-panel">
+        <div class="panel-header"><span>BUSCAR</span></div>
+        <input class="search-input" id="searchInput" placeholder="Buscar no arquivo..." />
+        <div id="searchResults"></div>
+      </div>
+
+    </div>
+
+    <!-- EDITOR AREA -->
+    <div class="editor-area" id="editorArea">
+
+      <!-- WELCOME SCREEN -->
+      <div class="welcome" id="welcomeScreen">
+        <div class="welcome-inner">
+          <svg viewBox="0 0 120 120" class="welcome-toucan" xmlns="http://www.w3.org/2000/svg">
+            <ellipse cx="60" cy="72" rx="28" ry="32" fill="#1a0a2e"/>
+            <ellipse cx="60" cy="80" rx="18" ry="22" fill="#f0e6ff"/>
+            <circle cx="60" cy="44" r="22" fill="#1a0a2e"/>
+            <circle cx="66" cy="40" r="5" fill="#fff"/>
+            <circle cx="67" cy="40" r="3" fill="#7c3aed"/>
+            <circle cx="68" cy="39" r="1" fill="#fff"/>
+            <path d="M72 46 Q105 42 108 52 Q108 62 72 58 Z" fill="#f59e0b"/>
+            <path d="M72 46 Q105 42 108 52 L108 54 Q105 44 72 48 Z" fill="#d97706"/>
+            <path d="M72 46 L72 58 Q68 52 72 46Z" fill="#1a0a2e"/>
+            <path d="M80 47 Q102 44 107 52" stroke="#ef4444" stroke-width="2" fill="none"/>
+            <ellipse cx="44" cy="72" rx="12" ry="20" fill="#2d1b4e" transform="rotate(-10 44 72)"/>
+            <ellipse cx="60" cy="102" rx="10" ry="8" fill="#7c3aed"/>
+          </svg>
+          <h2>Bem-vindo ao ToucanCode</h2>
+          <p>Crie um arquivo novo ou abra um existente para começar.</p>
+          <div class="welcome-actions">
+            <button class="w-btn" id="wBtnNew">+ Novo Arquivo</button>
+            <button class="w-btn w-btn-sec" id="wBtnLearn">🎓 Aprender</button>
+          </div>
+          <div class="recent-area" id="recentArea"></div>
+        </div>
+      </div>
+
+      <!-- EDITOR WRAPPER -->
+      <div class="editor-wrapper hidden" id="editorWrapper">
+        <div class="editor-info-bar" id="editorInfoBar">
+          <span id="infoLang">HTML</span>
+          <span id="infoCursor">Ln 1, Col 1</span>
+          <span id="infoEncoding">UTF-8</span>
+        </div>
+        <div class="editor-scroll-area" id="editorScrollArea">
+          <div class="line-numbers" id="lineNumbers"></div>
+          <textarea class="code-editor" id="codeEditor" spellcheck="false" autocorrect="off" autocapitalize="off"></textarea>
+        </div>
+        <div class="autocomplete-box hidden" id="autocompleteBox"></div>
+      </div>
+
+      <!-- TERMINAL AREA -->
+      <div class="terminal-area" id="terminalArea">
+        <div class="terminal-header">
+          <span>TERMINAL</span>
+          <div>
+            <button class="icon-btn" id="btnClearTerm">🗑</button>
+            <button class="icon-btn" id="btnToggleTerm">▼</button>
+          </div>
+        </div>
+        <div class="terminal-output" id="terminalOutput"></div>
+        <div class="terminal-input-row">
+          <span class="term-prompt">toucan $</span>
+          <input class="term-input" id="termInput" placeholder="Digite um comando..." autocomplete="off" />
+        </div>
+      </div>
+
+    </div>
+
+    <!-- LIVE PREVIEW -->
+    <div class="live-panel hidden" id="livePanel">
+      <div class="live-header">
+        <span>⚡ LIVE PREVIEW</span>
+        <div class="live-url-bar">
+          <span id="liveUrlText">about:blank</span>
+        </div>
+        <button class="icon-btn" id="btnRefreshLive">↻</button>
+        <button class="icon-btn" id="btnCloseLive">✕</button>
+      </div>
+      <iframe class="live-frame" id="liveFrame" sandbox="allow-scripts allow-same-origin"></iframe>
+    </div>
+
+  </div>
+
+  <!-- MOBILE TOGGLE SIDEBAR -->
+  <button class="mobile-menu-btn" id="mobileMenuBtn">☰</button>
+
+</div>
+
+<!-- MODALS -->
+
+<!-- New File Modal -->
+<div class="modal-overlay hidden" id="modalNewFile">
+  <div class="modal">
+    <h3>Novo Arquivo</h3>
+    <input class="modal-input" id="newFileName" placeholder="nome.html" />
+    <div class="modal-footer">
+      <button class="modal-btn sec" id="cancelNewFile">Cancelar</button>
+      <button class="modal-btn" id="confirmNewFile">Criar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Settings Modal -->
+<div class="modal-overlay hidden" id="modalSettings">
+  <div class="modal modal-large">
+    <div class="modal-header-row">
+      <h3>⚙ Configurações</h3>
+      <button class="icon-btn" id="closeSettings">✕</button>
+    </div>
+    <div class="settings-tabs">
+      <button class="set-tab active" data-stab="editor">Editor</button>
+      <button class="set-tab" data-stab="appearance">Aparência</button>
+      <button class="set-tab" data-stab="extensions-set">Extensões</button>
+      <button class="set-tab" data-stab="atalhos">Atalhos</button>
+      <button class="set-tab" data-stab="about">Sobre</button>
+    </div>
+    <div class="settings-body" id="settingsBody"></div>
+  </div>
+</div>
+
+<!-- Error Popup -->
+<div class="error-popup hidden" id="errorPopup">
+  <div class="error-popup-inner">
+    <div class="error-popup-title">🐦 Erro Detectado!</div>
+    <div class="error-popup-body" id="errorPopupBody"></div>
+    <button class="modal-btn" id="closeErrorPopup">Fechar</button>
+  </div>
+</div>
+
+<!-- Learn Modal -->
+<div class="modal-overlay hidden" id="modalLearn">
+  <div class="modal modal-large">
+    <div class="modal-header-row">
+      <h3>🎓 <span id="learnTitle">Lição</span></h3>
+      <button class="icon-btn" id="closeLearn">✕</button>
+    </div>
+    <div class="learn-modal-body" id="learnModalBody"></div>
+  </div>
+</div>
+
+<!-- Save Dialog -->
+<div class="modal-overlay hidden" id="modalSave">
+  <div class="modal">
+    <h3>💾 Salvar Arquivo</h3>
+    <p>Salvar como:</p>
+    <input class="modal-input" id="saveFileName" />
+    <div class="modal-footer">
+      <button class="modal-btn sec" id="cancelSave">Cancelar</button>
+      <button class="modal-btn" id="confirmSave">Salvar</button>
+    </div>
+  </div>
+</div>
+
+<!-- New Folder Modal -->
+<div class="modal-overlay hidden" id="modalNewFolder">
+  <div class="modal">
+    <h3>📂 Nova Pasta</h3>
+    <input class="modal-input" id="newFolderName" placeholder="minha-pasta" />
+    <div class="modal-footer">
+      <button class="modal-btn sec" id="cancelNewFolder">Cancelar</button>
+      <button class="modal-btn" id="confirmNewFolder">Criar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Context Menu -->
+<div class="ctx-menu hidden" id="ctxMenu">
+  <button class="ctx-item" id="ctxRename">✏ Renomear</button>
+  <button class="ctx-item" id="ctxDelete">🗑 Deletar</button>
+  <button class="ctx-item" id="ctxDuplicate">📋 Duplicar</button>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
